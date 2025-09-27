@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>:3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sriracha&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Sriracha', cursive;
+      background: linear-gradient(120deg, #87ceeb, #fceabb);
+      background-size: 400% 400%;
+      animation: skyShift 60s ease-in-out infinite;
+      color: #4b2e16;
+      overflow-x: hidden;
+      padding: 50px 20px;
+      min-height: 100vh;
+      position: relative;
+    }
+    @keyframes skyShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    h1 {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    .poem {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.5rem;
+      line-height: 2.5rem;
+      white-space: pre-line;
+      text-align: center;
+      background: rgba(255,255,255,0.3);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      backdrop-filter: blur(5px);
+      position: relative;
+    }
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    .heart-btn {
+      display: block;
+      margin: 40px auto 0;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      background: #ff5c8d;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+      z-index: 10;
+      position: relative;
+    }
+    .heart-btn:hover {
+      transform: scale(1.1);
+    }
+    .heart {
+      position: fixed;
+      color: #ff5c8d;
+      font-size: 24px;
+      animation: float 5s linear forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <h1>บทกวีง้อเพื่อน</h1>
+  <div class="poem">
+ฟ้าไกลคล้ายคลุมเมฆหมอกพร่าง  
+ลมอ้างว้างพาใจให้ไหวหวั่น  
+เคยหัวเราะคลอเคลียเมื่อวันวาน  
+กลับเงียบงันเหมือนฝันนั้นลอยไป  
+
+เคยย่ำเช้าฝ่าฝนบนทางดิน  
+เสียงระฆังมิตรภาพไม่ห่างหาย  
+กิ่งไม้โอนเอนเหมือนจะเตือนใจ  
+ว่าเรื่องใดผ่านไปคือเรื่องเดิม  
+
+หากวาจาพลั้งพลาดให้ขุ่นข้อง  
+เพียงมองตา ก็รู้ค่าในน้ำใจ  
+ขอโทษเพื่อน ที่ทำให้หม่นไหม้  
+โปรดคืนใจ ให้โลกใสเหมือนเคย  
+
+ลมพัดพา คำข้านี้ส่งถึง  
+หายงอนเถิด มิตรซึ้งดังแสงทอง  
+ร่วมก้าวไป ด้วยรอยยิ้มตราบวันครอง  
+กลับเป็นสองเพื่อนแท้…ดังวันวาน
+  </div>
+  <button class="heart-btn">กดเพื่อส่งหัวใจ 💖</button>
+  <script>
+    // generate stars
+    const stars = document.querySelector('.stars');
+    for (let i = 0; i < 100; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDuration = 2 + Math.random() * 3 + 's';
+      stars.appendChild(star);
+    }
+    // floating hearts on click
+    document.querySelector('.heart-btn').addEventListener('click', () => {
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '❤';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    });
+  </script>
+</body>
+</html>
